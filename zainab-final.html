@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zainab Tariq CS Student</title>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0a0a0f;
+  --surface: #13131f;
+  --surface2: #1a1a2e;
+  --border: rgba(180,140,255,0.1);
+  --border2: rgba(180,140,255,0.22);
+  --accent: #c084fc;
+  --accent2: #f472b6;
+  --accent3: #818cf8;
+  --gold: #fbbf24;
+  --green: #6ee7b7;
+  --text: #f0eeff;
+  --text2: #a89cc8;
+  --text3: #4d4570;
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --mono: 'Courier New', Courier, monospace;
+  --serif: Georgia, 'Times New Roman', serif;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: var(--sans); overflow-x: hidden; }
+
+body::before {
+  content: ''; position: fixed; inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 80% 10%, rgba(192,132,252,0.07) 0%, transparent 60%),
+              radial-gradient(ellipse 40% 40% at 10% 80%, rgba(244,114,182,0.05) 0%, transparent 60%);
+  pointer-events: none; z-index: 0;
+}
+body::after {
+  content: ''; position: fixed; inset: 0;
+  background-image: radial-gradient(circle, rgba(180,140,255,0.05) 1px, transparent 1px);
+  background-size: 28px 28px; pointer-events: none; z-index: 0;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  padding: 1rem 4rem;
+  display: flex; justify-content: space-between; align-items: center;
+  background: rgba(10,10,15,0.92); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border); z-index: 100;
+}
+.nav-logo { font-family: var(--serif); font-size: 1.15rem; color: var(--accent); font-style: italic; }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a { font-family: var(--mono); font-size: 0.68rem; color: var(--text2); text-decoration: none; letter-spacing: 1.5px; text-transform: uppercase; transition: color 0.2s; }
+.nav-links a:hover { color: var(--accent); }
+
+/* HERO */
+#hero {
+  min-height: 100vh; display: flex; align-items: center;
+  padding: 9rem 4rem 5rem; position: relative; z-index: 2; gap: 4rem;
+}
+.hero-left { flex: 1; }
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: var(--mono); font-size: 0.68rem; color: var(--accent);
+  border: 1px solid rgba(192,132,252,0.25); background: rgba(192,132,252,0.06);
+  padding: 0.4rem 1rem; border-radius: 100px; letter-spacing: 2px; text-transform: uppercase;
+  margin-bottom: 2rem; animation: fadeUp 0.5s ease both;
+}
+
+.hero-name {
+  font-family: var(--serif); font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 700; line-height: 1.05; margin-bottom: 0.5rem;
+  animation: fadeUp 0.5s 0.1s ease both;
+}
+.hero-name .hl {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; display: block; font-style: italic;
+}
+.hero-sub {
+  font-family: var(--mono); font-size: 0.78rem; color: var(--text2);
+  letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1.8rem;
+  animation: fadeUp 0.5s 0.2s ease both;
+}
+.hero-desc {
+  font-size: 0.96rem; color: var(--text2); line-height: 1.85;
+  max-width: 500px; margin-bottom: 2.5rem;
+  animation: fadeUp 0.5s 0.3s ease both;
+}
+.hero-desc strong { color: var(--accent); font-weight: 600; }
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.5s 0.4s ease both; }
+
+.btn-glow {
+  padding: 0.8rem 1.8rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff; font-family: var(--sans); font-size: 0.85rem; font-weight: 600;
+  text-decoration: none; border-radius: 8px; transition: all 0.25s;
+  box-shadow: 0 4px 20px rgba(192,132,252,0.25);
+}
+.btn-glow:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(192,132,252,0.4); }
+
+.btn-ghost {
+  padding: 0.8rem 1.8rem; background: transparent; color: var(--accent);
+  border: 1px solid rgba(192,132,252,0.35); font-family: var(--sans);
+  font-size: 0.85rem; font-weight: 500; text-decoration: none;
+  border-radius: 8px; transition: all 0.25s;
+}
+.btn-ghost:hover { background: rgba(192,132,252,0.08); transform: translateY(-2px); }
+
+/* info card */
+.hero-right { width: 300px; flex-shrink: 0; animation: fadeUp 0.5s 0.5s ease both; }
+.info-card {
+  background: var(--surface); border: 1px solid var(--border2);
+  border-radius: 18px; padding: 1.75rem; position: relative; overflow: hidden;
+}
+.info-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(to right, var(--accent), var(--accent2), var(--accent3));
+}
+.info-avatar {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif); font-size: 1.6rem; font-weight: 700; color: #fff;
+  margin: 0 auto 1.4rem; border: 3px solid rgba(192,132,252,0.3);
+}
+.info-row { display: flex; align-items: flex-start; gap: 0.7rem; padding: 0.55rem 0; border-bottom: 1px solid var(--border); }
+.info-row:last-child { border-bottom: none; }
+.info-icon { font-size: 0.95rem; flex-shrink: 0; margin-top: 2px; }
+.info-label { font-family: var(--mono); font-size: 0.58rem; color: var(--text3); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 2px; }
+.info-val { font-size: 0.78rem; color: var(--text); font-weight: 500; line-height: 1.4; }
+
+/* SECTIONS */
+.sec { position: relative; z-index: 2; padding: 5.5rem 4rem; max-width: 1140px; margin: 0 auto; }
+
+.sec-hd { display: flex; align-items: center; gap: 1rem; margin-bottom: 3rem; }
+.sec-title { font-family: var(--serif); font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 700; color: var(--text); }
+.sec-line { display: none; }
+
+/* ABOUT */
+.about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; align-items: start; }
+.about-text p { font-size: 0.92rem; color: var(--text2); line-height: 1.95; margin-bottom: 1.2rem; }
+.about-text p em { color: var(--accent); font-style: normal; font-weight: 600; }
+
+.about-quick { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.6rem; position: sticky; top: 6rem; }
+.about-quick h4 { font-family: var(--mono); font-size: 0.62rem; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1.2rem; }
+.qrow { display: flex; justify-content: space-between; align-items: center; padding: 0.55rem 0; border-bottom: 1px solid var(--border); font-size: 0.8rem; }
+.qrow:last-child { border-bottom: none; }
+.qk { color: var(--text3); font-family: var(--mono); font-size: 0.68rem; }
+.qv { color: var(--text); font-weight: 500; text-align: right; }
+.qv a { color: var(--accent); text-decoration: none; }
+.qv a:hover { text-decoration: underline; }
+
+/* SKILLS */
+.skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+.skill-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 1.6rem; transition: all 0.25s;
+}
+.skill-card:hover { border-color: var(--border2); transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,0.3); }
+.sk-icon { font-size: 1.7rem; margin-bottom: 0.7rem; }
+.sk-name { font-size: 0.92rem; font-weight: 600; color: var(--text); margin-bottom: 0.2rem; }
+.sk-level { font-family: var(--mono); font-size: 0.6rem; color: var(--accent); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 0.7rem; }
+.sk-bar { height: 3px; background: rgba(255,255,255,0.06); border-radius: 10px; overflow: hidden; margin-bottom: 0.7rem; }
+.sk-fill { height: 100%; background: linear-gradient(to right, var(--accent), var(--accent2)); border-radius: 10px; transition: width 1s ease; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.pill { font-family: var(--mono); font-size: 0.6rem; color: var(--text2); background: rgba(255,255,255,0.04); border: 1px solid var(--border); padding: 0.2rem 0.5rem; border-radius: 100px; }
+
+/* PROJECTS */
+.proj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem; }
+.proj-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 1.8rem; transition: all 0.3s;
+  position: relative; overflow: hidden;
+}
+.proj-card.big { grid-column: span 2; background: var(--surface2); border-color: rgba(192,132,252,0.18); }
+.proj-card::before {
+  content: ''; position: absolute; top: 0; left: 0;
+  width: 3px; height: 0;
+  background: linear-gradient(to bottom, var(--accent), var(--accent2));
+  transition: height 0.3s; border-radius: 3px 0 0 3px;
+}
+.proj-card:hover { border-color: var(--border2); transform: translateY(-5px); box-shadow: 0 16px 45px rgba(0,0,0,0.35); }
+.proj-card:hover::before { height: 100%; }
+
+.proj-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.9rem; }
+.proj-emoji { font-size: 1.8rem; }
+.proj-badges { display: flex; flex-direction: column; align-items: flex-end; gap: 0.4rem; }
+.badge {
+  font-family: var(--mono); font-size: 0.58rem; padding: 0.18rem 0.55rem;
+  border-radius: 100px; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap;
+}
+.badge.done { color: var(--green); background: rgba(110,231,183,0.1); border: 1px solid rgba(110,231,183,0.2); }
+.badge.wip { color: var(--gold); background: rgba(251,191,36,0.1); border: 1px solid rgba(251,191,36,0.2); }
+.badge.ai { color: var(--accent); background: rgba(192,132,252,0.1); border: 1px solid rgba(192,132,252,0.2); }
+
+.proj-title { font-size: 1.02rem; font-weight: 600; color: var(--text); margin-bottom: 0.55rem; }
+.proj-desc { font-size: 0.8rem; color: var(--text2); line-height: 1.75; margin-bottom: 1.1rem; }
+
+.proj-code {
+  background: rgba(0,0,0,0.3); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.8rem 1rem; margin-bottom: 1rem;
+  font-family: var(--mono); font-size: 0.7rem; color: var(--text2);
+  overflow-x: auto; line-height: 1.6;
+}
+.proj-code .kw { color: var(--accent2); }
+.proj-code .fn { color: var(--accent3); }
+.proj-code .st { color: var(--green); }
+.proj-code .cm { color: var(--text3); }
+
+.proj-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+.proj-tech span { font-family: var(--mono); font-size: 0.6rem; color: var(--accent3); background: rgba(129,140,248,0.08); border: 1px solid rgba(129,140,248,0.2); padding: 0.18rem 0.5rem; border-radius: 6px; }
+
+.proj-link {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-family: var(--mono); font-size: 0.68rem; color: var(--text2);
+  text-decoration: none; transition: color 0.2s;
+}
+.proj-link:hover { color: var(--accent); }
+.proj-link svg { width: 14px; height: 14px; fill: currentColor; }
+
+/* EDUCATION */
+.edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3rem; }
+.edu-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.75rem; transition: all 0.25s; }
+.edu-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+.edu-icon { font-size: 1.8rem; margin-bottom: 0.9rem; }
+.edu-deg { font-size: 0.98rem; font-weight: 600; color: var(--text); margin-bottom: 0.3rem; }
+.edu-school { font-size: 0.82rem; color: var(--accent); margin-bottom: 0.25rem; font-weight: 500; }
+.edu-year { font-family: var(--mono); font-size: 0.65rem; color: var(--text3); letter-spacing: 1px; }
+.edu-detail { font-size: 0.78rem; color: var(--text2); margin-top: 0.7rem; line-height: 1.6; }
+
+/* GOALS */
+.goals-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+.goal-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.6rem; text-align: center; transition: all 0.25s; }
+.goal-card:hover { border-color: var(--border2); transform: translateY(-4px); box-shadow: 0 12px 36px rgba(192,132,252,0.1); }
+.goal-icon { font-size: 2rem; margin-bottom: 0.9rem; }
+.goal-title { font-size: 0.9rem; font-weight: 600; color: var(--text); margin-bottom: 0.45rem; }
+.goal-desc { font-size: 0.76rem; color: var(--text2); line-height: 1.7; }
+
+/* CONTACT */
+#contact { text-align: center; position: relative; z-index: 2; padding: 5rem 4rem 4rem; }
+.contact-inner { max-width: 620px; margin: 0 auto; }
+.contact-title { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; font-style: italic; background: linear-gradient(135deg, var(--text), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 0.9rem; }
+.contact-sub { font-size: 0.88rem; color: var(--text2); line-height: 1.8; margin-bottom: 2.2rem; }
+.contact-links { display: flex; flex-direction: column; gap: 0.7rem; align-items: center; margin-bottom: 2.2rem; }
+.contact-link { display: flex; align-items: center; gap: 0.7rem; font-family: var(--mono); font-size: 0.78rem; color: var(--text2); text-decoration: none; padding: 0.7rem 1.4rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; width: 340px; transition: all 0.22s; }
+.contact-link:hover { color: var(--accent); border-color: var(--border2); transform: translateX(4px); }
+
+/* FOOTER */
+footer { border-top: 1px solid var(--border); padding: 1.5rem 4rem; display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 2; }
+.ft { font-family: var(--mono); font-size: 0.63rem; color: var(--text3); letter-spacing: 1px; }
+.ft span { color: var(--accent); }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.reveal { opacity: 0; transform: translateY(22px); transition: all 0.6s ease; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  #hero { flex-direction: column; padding: 7rem 1.5rem 4rem; }
+  .hero-right { width: 100%; }
+  .sec { padding: 4rem 1.5rem; }
+  .about-grid, .edu-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .skills-grid, .goals-grid { grid-template-columns: 1fr 1fr; }
+  .proj-grid { grid-template-columns: 1fr; }
+  .proj-card.big { grid-column: span 1; }
+  footer { flex-direction: column; gap: 0.5rem; padding: 1.2rem; text-align: center; }
+  .contact-link { width: 100%; }
+}
+@media (max-width: 500px) {
+  .skills-grid, .goals-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Zainab Tariq</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#goals">Goals</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-badge">✦ CS Student  · Pakistan</div>
+    <h1 class="hero-name">
+      Hello, I'm
+      <span class="hl">Zainab Tariq</span>
+    </h1>
+    <p class="hero-sub">4th Semester · COMSATS University Vehari</p>
+    <p class="hero-desc">
+      A passionate <strong>Computer Science student</strong> with a love for Artificial Intelligence. I build real AI projects — object detection, music generation, voice recognition, and more.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-glow">View My Projects</a>
+      <a href="#contact" class="btn-ghost">Contact Me</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="info-card">
+      <div class="info-avatar">ZT</div>
+      <div class="info-row">
+        <span class="info-icon">👩‍🎓</span>
+        <div><div class="info-label">Student at</div><div class="info-val">COMSATS University Vehari</div></div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">📚</span>
+        <div><div class="info-label">Program</div><div class="info-val">BS Computer Science  4th Sem</div></div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">📍</span>
+        <div><div class="info-label">Location</div><div class="info-val">Vehari, Punjab, Pakistan</div></div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">🌐</span>
+        <div><div class="info-label">Languages</div><div class="info-val">Urdu (Native) · English</div></div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">🤖</span>
+        <div><div class="info-label">Dream Field</div><div class="info-val">Artificial Intelligence</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec">
+    <div class="sec-hd reveal">
+      <h2 class="sec-title">About Me</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>Assalam-o-Alaikum! I'm <em>Zainab Tariq</em>, a 4th semester CS student at <em>COMSATS University Vehari</em>. My journey started in the medical stream — Matric and FSc both in science — before I discovered my true passion: computers and Artificial Intelligence.</p>
+        <p>That switch was the best decision I ever made. Today I build real AI projects  from <em>real-time object detection</em> using YOLOv8 to <em>AI music generation</em> using Markov chains, and <em>voice-to-text</em> systems.</p>
+        <p>I've learned <em>C++, Java, and Python</em> and I'm always shipping new projects. My GitHub <a href="https://github.com/zainab611-cloud" target="_blank" style="color:var(--accent)">@zainab611-cloud</a> shows my work.</p>
+        <p>My goal: <em>build a career in AI</em> and represent Pakistani women in tech on a global stage.</p>
+      </div>
+      <div class="about-quick reveal">
+        <h4>Quick Info</h4>
+        <div class="qrow"><span class="qk">Name</span><span class="qv">Zainab Tariq</span></div>
+        <div class="qrow"><span class="qk">University</span><span class="qv">COMSATS Vehari</span></div>
+        <div class="qrow"><span class="qk">Semester</span><span class="qv">4th Semester</span></div>
+        <div class="qrow"><span class="qk">Location</span><span class="qv">Vehari, Pakistan</span></div>
+        <div class="qrow"><span class="qk">Phone</span><span class="qv">03107156797</span></div>
+        <div class="qrow"><span class="qk">Email</span><span class="qv">shezistock9000@gmail.com</span></div>
+        <div class="qrow"><span class="qk">GitHub</span><span class="qv"><a href="https://github.com/zainab611-cloud" target="_blank">zainab611-cloud</a></span></div>
+        <div class="qrow"><span class="qk">LinkedIn</span><span class="qv"><a href="https://linkedin.com/in/" target="_blank">Add your link</a></span></div>
+        <div class="qrow"><span class="qk">Status</span><span class="qv" style="color:var(--green);">Open to Opportunities ✓</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec">
+    <div class="sec-hd reveal">
+      <h2 class="sec-title">Skills & Technologies</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="sk-icon">⚡</div>
+        <div class="sk-name">C++</div>
+        <div class="sk-level">Proficient</div>
+        <div class="sk-bar"><div class="sk-fill" data-w="78"></div></div>
+        <div class="pills"><span class="pill">OOP</span><span class="pill">Data Structures</span><span class="pill">Algorithms</span><span class="pill">STL</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="sk-icon">☕</div>
+        <div class="sk-name">Java</div>
+        <div class="sk-level">Intermediate</div>
+        <div class="sk-bar"><div class="sk-fill" data-w="65"></div></div>
+        <div class="pills"><span class="pill">OOP</span><span class="pill">Collections</span><span class="pill">Exception Handling</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="sk-icon">🐍</div>
+        <div class="sk-name">Python</div>
+        <div class="sk-level">AI Focus</div>
+        <div class="sk-bar"><div class="sk-fill" data-w="68"></div></div>
+        <div class="pills"><span class="pill">NumPy</span><span class="pill">Pandas</span><span class="pill">OpenCV</span><span class="pill">YOLO</span><span class="pill">music21</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="sk-icon">🤖</div>
+        <div class="sk-name">Artificial Intelligence</div>
+        <div class="sk-level">Passionate Learner</div>
+        <div class="sk-bar"><div class="sk-fill" data-w="55"></div></div>
+        <div class="pills"><span class="pill">Computer Vision</span><span class="pill">NLP</span><span class="pill">Markov Chains</span><span class="pill">YOLOv8</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="sk-icon">🧩</div>
+        <div class="sk-name">Problem Solving</div>
+        <div class="sk-level">Strong</div>
+        <div class="sk-bar"><div class="sk-fill" data-w="82"></div></div>
+        <div class="pills"><span class="pill">Logic Building</span><span class="pill">Debugging</span><span class="pill">Critical Thinking</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="sk-icon">🛠️</div>
+        <div class="sk-name">Tools & Tech</div>
+        <div class="sk-level">Everyday Use</div>
+        <div class="sk-bar"><div class="sk-fill" data-w="70"></div></div>
+        <div class="pills"><span class="pill">VS Code</span><span class="pill">Git</span><span class="pill">GitHub</span><span class="pill">Linux</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec">
+    <div class="sec-hd reveal">
+      <h2 class="sec-title">Projects</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="proj-grid">
+
+      <!-- Object Detection - FEATURED -->
+      <div class="proj-card big reveal">
+        <div class="proj-top">
+          <span class="proj-emoji">👁️</span>
+          <div class="proj-badges">
+            <span class="badge done">Completed</span>
+            <span class="badge ai">Computer Vision</span>
+          </div>
+        </div>
+        <h3 class="proj-title">Real-Time Object Detection</h3>
+        <p class="proj-desc">Live webcam object detection using YOLOv8 detects and labels objects in real-time with bounding boxes and confidence scores. Built for CodeAlpha internship. Processes every frame from webcam feed, draws bounding boxes with class labels and confidence percentage.</p>
+        <div class="proj-code">
+<span class="cm"># Core detection loop</span>
+<span class="kw">model</span> = <span class="fn">YOLO</span>(<span class="st">'yolov8n.pt'</span>)
+results = model(frame, verbose=<span class="kw">False</span>)
+<span class="kw">for</span> box <span class="kw">in</span> results[0].boxes:
+    label = model.names[<span class="fn">int</span>(box.cls[0])]
+    conf  = <span class="fn">float</span>(box.conf[0])  <span class="cm"># confidence</span>
+        </div>
+        <div class="proj-tech"><span>Python</span><span>YOLOv8</span><span>OpenCV</span><span>Ultralytics</span><span>Computer Vision</span></div>
+        <a href="https://github.com/zainab611-cloud/CodeAlpha_ObjectDetection" target="_blank" class="proj-link">
+          <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+
+      <!-- Music Generation -->
+      <div class="proj-card reveal">
+        <div class="proj-top">
+          <span class="proj-emoji">🎵</span>
+          <div class="proj-badges">
+            <span class="badge done">Completed</span>
+            <span class="badge ai">AI Generated</span>
+          </div>
+        </div>
+        <h3 class="proj-title">AI Music Generation</h3>
+        <p class="proj-desc">Generates original music using Markov chains trained on musical sequences. Outputs real MIDI files. Built for CodeAlpha internship.</p>
+        <div class="proj-code">
+<span class="cm"># Markov chain music</span>
+chain = <span class="fn">build markov_chain</span>(sequences)
+seq   = <span class="fn">generate_sequence</span>(chain, <span class="st">'C4'</span>, <span class="kw">16</span>)
+<span class="fn">sequence to_midi</span>(seq, <span class="st">'output.mid'</span>)
+        </div>
+        <div class="proj-tech"><span>Python</span><span>music21</span><span>Markov Chains</span><span>MIDI</span></div>
+        <a href="https://github.com/zainab611-cloud/CodeAlpha-Music-Generation" target="_blank" class="proj-link">
+          <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+
+      <!-- Voice to Text -->
+      <div class="proj-card reveal">
+        <div class="proj-top">
+          <span class="proj-emoji">🎤</span>
+          <div class="proj-badges">
+            <span class="badge done">Completed</span>
+            <span class="badge ai">Speech AI</span>
+          </div>
+        </div>
+        <h3 class="proj-title">Voice to Text</h3>
+        <p class="proj-desc">Speech recognition system that converts spoken words into text in real-time. Uses Python speech libraries for accurate transcription.</p>
+        <div class="proj-tech"><span>Python</span><span>Speech Recognition</span><span>NLP</span><span>Audio Processing</span></div>
+        <a href="https://github.com/zainab611-cloud/voice-to-text" target="_blank" class="proj-link">
+          <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+
+      <!-- RhombixTechnologies -->
+      <div class="proj-card reveal">
+        <div class="proj-top">
+          <span class="proj-emoji">🏢</span>
+          <div class="proj-badges">
+            <span class="badge done">Internship</span>
+          </div>
+        </div>
+        <h3 class="proj-title">RhombixTechnologies</h3>
+        <p class="proj-desc">Projects completed during Rhombix Technologies internship  applying Python and AI skills on real-world industry tasks and assignments.</p>
+        <div class="proj-tech"><span>Python</span><span>AI/ML</span><span>Industry Projects</span></div>
+        <a href="https://github.com/zainab611-cloud/RhombixTechnologies" target="_blank" class="proj-link">
+          <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="sec">
+    <div class="sec-hd reveal">
+      <h2 class="sec-title">Education</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <div class="edu-icon">🎓</div>
+        <div class="edu-deg">BS Computer Science</div>
+        <div class="edu-school">COMSATS University Vehari</div>
+        <div class="edu-year">2023  Present · 4th Semester</div>
+        <div class="edu-detail">Data Structures, OOP, Database Systems, AI fundamentals. Completed real AI internships at CodeAlpha and Rhombix Technologies.</div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-icon">🔬</div>
+        <div class="edu-deg">FSc Pre-Medical</div>
+        <div class="edu-school">Punjab Board</div>
+        <div class="edu-year">Completed</div>
+        <div class="edu-detail">Biology, Chemistry, and Physics. Scientific mindset now applied to data-driven AI problem solving.</div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-icon">📖</div>
+        <div class="edu-deg">Matric (Science Medical)</div>
+        <div class="edu-school">Punjab Board</div>
+        <div class="edu-year">Completed</div>
+        <div class="edu-detail">Strong analytical foundation that now powers my Computer Science journey.</div>
+      </div>
+      <div class="edu-card reveal" style="border-color:rgba(192,132,252,0.2);background:var(--surface2);">
+        <div class="edu-icon">💼</div>
+        <div class="edu-deg">AI Internships</div>
+        <div class="edu-school">CodeAlpha · Rhombix Technologies</div>
+        <div class="edu-year">2024 Completed</div>
+        <div class="edu-detail">Hands-on AI projects: object detection, music generation, voice recognition. Real industry experience as a student.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GOALS -->
+<section id="goals">
+  <div class="sec">
+    <div class="sec-hd reveal">
+      <h2 class="sec-title">My AI Goals</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="goals-grid">
+      <div class="goal-card reveal"><div class="goal-icon">🧠</div><div class="goal-title">Master Machine Learning</div><div class="goal-desc">Deep dive into neural networks and deep learning frameworks like TensorFlow and PyTorch.</div></div>
+      <div class="goal-card reveal"><div class="goal-icon">💬</div><div class="goal-title">NLP & Urdu AI</div><div class="goal-desc">Build AI that understands Urdu bringing intelligent systems to Pakistani communities.</div></div>
+      <div class="goal-card reveal"><div class="goal-icon">🚀</div><div class="goal-title">AI Research</div><div class="goal-desc">Contribute to open-source AI research that solves real-world problems.</div></div>
+      <div class="goal-card reveal"><div class="goal-icon">🌍</div><div class="goal-title">Global AI Career</div><div class="goal-desc">Work with leading AI labs worldwide, representing Pakistan's tech talent globally.</div></div>
+      <div class="goal-card reveal"><div class="goal-icon">👩‍💻</div><div class="goal-title">Women in Tech</div><div class="goal-desc">Inspire Pakistani girls to pursue STEM and AI by being a visible example.</div></div>
+      <div class="goal-card reveal"><div class="goal-icon">🏗️</div><div class="goal-title">Build AI Products</div><div class="goal-desc">Launch AI-powered products solving challenges in health, education, and agriculture.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner reveal">
+    <div class="sec-hd" style="justify-content:center;margin-bottom:1.8rem;">
+      <h2 class="sec-title">Get In Touch</h2>
+    </div>
+    <h2 class="contact-title">Let's Connect!</h2>
+    <p class="contact-sub">Open to learning opportunities, collaborations, internships, and AI conversations. Feel free to reach out!</p>
+    <div class="contact-links">
+      <a href="tel:03107156797" class="contact-link"><span>📱</span><span>03107156797</span></a>
+      <a href="mailto:shezistock9000@gmail.com" class="contact-link"><span>📧</span><span>shezistock9000@gmail.com</span></a>
+      <a href="https://github.com/zainab611-cloud" target="_blank" class="contact-link"><span>🐙</span><span>github.com/zainab611-cloud</span></a>
+      <a href="https://linkedin.com/in/" target="_blank" class="contact-link"><span>💼</span><span>LinkedIn Add your profile link</span></a>
+    </div>
+    <a href="mailto:shezistock9000@gmail.com" class="btn-glow">Say Hello 👋</a>
+  </div>
+</section>
+
+<footer>
+  <div class="ft">© 2025 <span>Zainab Tariq</span>CS Student</div>
+  <div class="ft">Made with <span>♥</span> from Vehari, Pakistan 🇵🇰</div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('in'), i * 70);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  const bObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const w = e.target.getAttribute('data-w');
+        setTimeout(() => { e.target.style.width = w + '%'; }, 300);
+        bObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.sk-fill').forEach(b => { b.style.width = '0%'; bObs.observe(b); });
+</script>
+</body>
+</html>
